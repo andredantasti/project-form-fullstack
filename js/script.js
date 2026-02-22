@@ -1,155 +1,151 @@
-const btnSubmit = document.getElementById("btnEnviar");
-console.log(btnSubmit);
-
-const secaoNome = document.querySelector(".divNome");
-const secaoEmail = document.querySelector(".divEmail");
-const secaoPassword = document.querySelector(".secaoPassword");
-const secaoPassConfirm = document.querySelector(".secaoConfirm");
-
 const inputNome = document.querySelector("#nome");
-const inputEmail = document.getElementById("email");
-const passwordInitial = document.getElementById("senha");
-const passwordConfirm = document.getElementById("password-confirm");
+const inputEmail = document.querySelector("#emailUser");
+const inputSenha = document.querySelector("#senha");
+const inputConfirmaSenha = document.querySelector("#confirmaSenha");
+const enviar = document.querySelector(".btnEnviar");
+const formulario = document.querySelector(".form");
 
-btnSubmit.addEventListener("click", (e) => {
+const handleInputNome = () => {
+  const divName = document.querySelector(".divNome");
+  const erroExistente = divName.querySelector(".msgError");
+  if (erroExistente) erroExistente.remove();
+
+  if (!inputNome.value.trim()) {
+    inputNome.classList.add("error");
+
+    const msgErro = document.createElement("p");
+    msgErro.innerText = "O nome de usuário é obrigatório.";
+    msgErro.classList.add("msgError");
+
+    divName.appendChild(msgErro);
+    return false;
+  }
+
+  inputNome.classList.remove("error");
+  return true;
+};
+
+const handleInputEmail = () => {
+  const divMail = document.querySelector(".divEmail");
+
+  const erroExistente = divMail.querySelector(".msgError");
+  if (erroExistente) erroExistente.remove();
+
+  if (!inputEmail.value.trim()) {
+    inputEmail.classList.add("error");
+    const msgErro = document.createElement("p");
+    msgErro.innerText = "O Email é obrigatório.";
+    msgErro.classList.add("msgError");
+
+    divMail.appendChild(msgErro);
+    return false;
+  }
+  return true;
+};
+
+const handleInputSenha = () => {
+  const divPass = document.querySelector(".divSenha");
+
+  const erroExistente = divPass.querySelector(".msgError");
+  if (erroExistente) erroExistente.remove();
+
+  if (!inputSenha.value.trim()) {
+    inputSenha.classList.add("error");
+    const msgErro = document.createElement("p");
+    msgErro.innerText = "A senha é obrigatória.";
+    msgErro.classList.add("msgError");
+
+    divPass.appendChild(msgErro);
+    return false;
+  }
+  return true;
+};
+
+const handleInputConfirma = () => {
+  const divConfirma = document.querySelector(".confirmaSenha");
+
+  const erroExistente = divConfirma.querySelector(".msgError");
+  if (erroExistente) erroExistente.remove();
+
+  if (!inputConfirmaSenha.value.trim()) {
+    inputConfirmaSenha.classList.add("error");
+    const msgErro = document.createElement("p");
+    msgErro.innerText = "A senha é obrigatória.";
+    msgErro.classList.add("msgError");
+
+    divConfirma.appendChild(msgErro);
+    return false;
+  }
+  return true;
+};
+
+formulario.addEventListener("submit", (e) => {
   e.preventDefault();
 
-  const resultNome = validadorNome(inputNome.value.trim());
-  console.log(resultNome);
+  const nomeValido = handleInputNome();
+  const emailValido = handleInputEmail();
+  const senhaValida = handleInputSenha();
+  const confirmaValida = handleInputConfirma();
 
-  const resultadoEmail = validadorEmail(inputEmail.value.trim());
-  console.log(resultadoEmail);
-
-  const resultadoPassword = validarPassword(
-    passwordInitial.value.trim(),
-    passwordConfirm.value.trim()
-  );
-  console.log(resultadoPassword);
-
-  if (resultNome && resultadoEmail && resultadoPassword) {
-    inputNome.value = "";
-    inputEmail.value = "";
-    passwordInitial.value = "";
-    passwordConfirm.value = "";
-
-    setTimeout(() => {
-        inputNome.classList.remove("sucess");
-        inputEmail.classList.remove("sucess");
-        passwordInitial.classList.remove("sucess");
-        passwordConfirm.classList.remove("sucess");
-    }, 2000);
-    
-    setTimeout(() => {
-        alert("Formulário enviado com sucesso!");
-    }, 1000);
-
-    
+  if (nomeValido && emailValido && senhaValida && confirmaValida) {
+    console.log("Formulário enviado com sucesso 🚀");
+    const dados = {
+      nome: inputNome.value,
+      email: inputEmail.value,
+      senha: inputSenha.value,
+      confirma: inputConfirmaSenha.value,
+    };
+    console.log(dados);
+  } else {
+    console.log("Formulário inválido ❌");
   }
-  
+
+  inputNome.value = "";
+  inputEmail.value = "";
+  inputSenha.value = "";
+  inputConfirmaSenha.value = ""; 
 });
 
-// -------------------------------------------------------------------------
+inputNome.addEventListener("input", () => {
+  if (inputNome.value.trim()) {
+    inputNome.classList.remove("error");
 
-const validadorNome = (valor) => {
-  const msgExistente = secaoNome.querySelector(".msg-error");
-  if (msgExistente) msgExistente.remove();
+    const divName = document.querySelector(".divNome");
+    const erroExistente = divName.querySelector(".msgError");
 
-  inputNome.classList.remove("error", "sucess");
-
-  if (valor === "") {
-    inputNome.classList.add("error");
-    const p = document.createElement("p");
-    p.textContent = "O nome do usuário é obrigatório.";
-    p.classList.add("msg-error");
-    secaoNome.appendChild(p);
-    return false;
-  } else {
-    inputNome.classList.add("sucess");
-    return valor;
+    if (erroExistente) erroExistente.remove();
   }
-};
+});
 
-// --------------------------------------------------------------------------
+inputEmail.addEventListener("input", () => {
+  if (inputEmail.value.trim()) {
+    inputEmail.classList.remove("error");
 
-const validadorEmail = (valorEmail) => {
-  const msgExistente = secaoEmail.querySelector(".msg-error");
-  if (msgExistente) msgExistente.remove();
+    const divMail = document.querySelector(".divEmail");
+    const erroExistente = divMail.querySelector(".msgError");
 
-  inputEmail.classList.remove("error", "sucess");
-
-  if (!valorEmail.includes("@") || !valorEmail.includes(".")) {
-    inputEmail.classList.add("error");
-    const p = document.createElement("p");
-    p.textContent = "Por favor, insira um email válido.";
-    p.classList.add("msg-error");
-    secaoEmail.appendChild(p);
-
-    return false;
-  } else {
-    inputEmail.classList.add("sucess");
-    return valorEmail;
+    if (erroExistente) erroExistente.remove();
   }
-};
+});
 
-// --------------------------------------------------------------------------
+inputSenha.addEventListener("input", () => {
+  if (inputSenha.value.trim()) {
+    inputSenha.classList.remove("error");
 
-const validarPassword = (password, confirm) => {
-  const msgExistente = secaoPassword.querySelector(".msg-error");
-  const msgExistente2 = secaoPassConfirm.querySelector(".msg-error");
+    const divPass = document.querySelector(".divSenha");
+    const erroExistente = divPass.querySelector(".msgError");
 
-  if (msgExistente) msgExistente.remove();
-  if (msgExistente2) msgExistente2.remove();
-
-  passwordInitial.classList.remove("error", "sucess");
-  passwordConfirm.classList.remove("error", "sucess");
-
-  if (password === "" || confirm === "") {
-    passwordInitial.classList.add("error");
-    passwordConfirm.classList.add("error");
-    const p = document.createElement("p");
-
-    p.textContent = "O campo de senha deve ser preenchido.";
-    p.classList.add("msg-error");
-    secaoPassword.appendChild(p);
-
-    const p2 = document.createElement("p");
-    p2.textContent = "Confirmar senha deve ser preenchido.";
-    p2.classList.add("msg-error");
-    secaoPassConfirm.appendChild(p2);
-
-    return false;
+    if (erroExistente) erroExistente.remove();
   }
+});
 
-  if (password !== confirm) {
-    passwordInitial.classList.add("error");
-    passwordConfirm.classList.add("error");
-    const p = document.createElement("p");
+inputConfirmaSenha.addEventListener("input", () => {
+  if (inputConfirmaSenha.value.trim()) {
+    inputConfirmaSenha.classList.remove("error");
 
-    p.textContent = "As senhas estão diferentes.";
-    p.classList.add("msg-error");
-    secaoPassword.appendChild(p);
+    const divConfirma = document.querySelector(".confirmaSenha");
+    const erroExistente = divConfirma.querySelector(".msgError");
 
-    const p2 = document.createElement("p");
-    p2.textContent = "As senhas estão diferentes.";
-    p2.classList.add("msg-error");
-    secaoPassConfirm.appendChild(p2);
-
-    return false;
+    if (erroExistente) erroExistente.remove();
   }
-
-  if(password.length < 6){
-     passwordInitial.classList.add("error");
-     passwordConfirm.classList.add("error");
-     const p = document.createElement("p");
-
-     p.textContent = "Deve conter no mínimo 6 caracteres.";
-     p.classList.add("msg-error");
-     secaoPassword.appendChild(p);
-     return false;
-  }
-
-  passwordInitial.classList.add("sucess");
-  passwordConfirm.classList.add("sucess");
-
-  return { password, confirm };
-};
+});

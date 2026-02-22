@@ -1,54 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Formulário com Validação - Curso Full Stack Club</title>
+    <title>Formulario com Validação</title>
 
     <link rel="stylesheet" href="css/style.css" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
   </head>
+
   <body>
+
     <main class="container-form">
-      <h1>Criar uma Conta</h1>
-      <form id="form" action="">
+      <div class="titulo"><h2>Criar Uma Conta</h2></div>
+      <form action="" class="form">
+
         <div class="divNome">
           <label for="nome">Nome de Usuário</label>
-          <input type="text" name="nome" id="nome" placeholder="Digite seu nome de usuário..."/>
-          
+          <input type="text" class="inputStyle" id="nome" placeholder="Digite seu nome de usuário...">
         </div>
 
         <div class="divEmail">
-          <label for="email">Email</label>
-          <input type="email" name="email" id="email" placeholder="Digite seu email..."/>
+          <label for="email">E-mail</label>
+          <input type="email" name="email" id="emailUser" class="inputStyle" placeholder="Digite seu email...">
         </div>
 
-        <div class="secaoPassword">
-          <label for="password">Senha</label>
-          <input type="password" name="senha" id="senha" minlength="6"  placeholder="Digite sua senha..."/>
+        <div class="divSenha">
+          <label for="senha">Senha</label>
+          <input type="password" name="password" id="senha" class="inputStyle" placeholder="Digite sua senha...">
         </div>
 
-        <div class="secaoConfirm" >
-          <label for="password-confirm">Confirmação de senha</label>
-          <input
-            type="password"
-            name="password-confirm"
-            id="password-confirm" minlength="6"  placeholder="Digite novamente sua senha..."
-          />
+        <div class="confirmaSenha">
+          <label for="confirmaSenha">Confirmação de Senha</label>
+          <input type="password" name="" id="confirmaSenha" class="inputStyle" placeholder="Digite novamente sua senha...">
         </div>
 
-        <div class="button">
-          <button type="submit" id="btnEnviar">Enviar</button>
+        <div class="botao">
+        <button type="submit" class="btnEnviar">Enviar</button>
         </div>
       </form>
     </main>
 
     <script src="js/script.js"></script>
+
   </body>
 </html>
